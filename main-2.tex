@@ -1,0 +1,319 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace,amsmath,graphicx,booktabs,natbib,hyperref}
+\doublespacing
+\title{Military Involvement in the Economy and Economic Performance of Autocracies}
+\author{Mai Anh Nguyen}
+\date{\today}
+\begin{document}
+\maketitle
+\section{Research Question and Hypothesis}
+Why does the high institutional capacity of the military negatively affect authoritarian regimes' economic performance? This final data project seeks to offer empirical analyses on associations between the military's institutional capacity and autocracies' economic performance. 
+
+I define the high institutional capacity of the military as its ability to efficiently achieve its desired goals and make strategic decisions as an autonomous entity, shifting its role from the regime’s strategic tool to an active political-economic actor capable of organizing economic activities independently of the state. 
+
+The aim of this paper is to test a key hypothesis whether military elites’ exploitation of their institutional power in running private enterprises leads to poor economic performance of authoritarian regimes. In other words, a higher level of institutional capacity of the military in carrying out their personal businesses leads to the autocrats’ lower economic performance. 
+
+I have my hypotheses as follows:
+
+H0: The institutional capacity of the military in carrying out their private enterprises has no effect on the authoritarian regime’s economic performance. 
+
+H1: A higher level of the military’s institutional capacity in carrying out their private enterprises is associated with the authoritarian regime’s weaker economic performance.  
+
+\section{Literature and Motivation}
+In the existing literature on comparative politics, the military is largely seen as a strategic tool of autocrats, strengthening the survival of authoritarian ruling due to the military’s monopoly of using force that is irreplaceable \citet{sheena2016dictators}. Prior studies also find that military elites have certain degrees of institutional power in their negotiations with autocrats \citet{svolik2012authoritarian}. However, the literature has not fully explained to what extent military elites leverage their institutional power to advance their personal, as well as corporate interests as a whole. Moreover, what are the effects of extractive military institutions on the economic performance of autocracies? These puzzles motivate the study to uncover an underlying causal mechanism through which the military with high institutional capacity has a negative impact on economies under authoritarian rules, which has political implications.
+\section{Data}
+The first data source is the Multidimensional Measures of Militarization (M3) by Bayer and his colleagues \citet{bayeretal}. The dataset’s unit of observation is country-year, and its number of observations is 4477, in the period from 1990 to 2020.
+
+The second data source is the V-Dem dataset that contains a key indicator of interest, regime type, v2x\_regime. This indicator has four values, including closed autocracy (0), electoral autocracy (1), electoral democracy (2), and liberal democracy (3). The unit of observation is country-year.
+
+The third data source is the World Bank dataset that consists of four key indicators, including primary completion rate, total factor productivity, GDP growth, and GDP per capita. The unit of observation is country-year.
+
+The independent variable is the institutional capacity of the military which is measured through the indicator of the proportion of enterprises owned by the military, from the M3 dataset. I use the standardized version of this variable, mil\_eco\_own\_std, ranging from 0 to 1. The engagement of military elites in operating economic activities or using resources of the military to run personal businesses that involve the military as an institution in production, and management of affiliated corporations \citet{izadi2024miite}. This time-series cross-national dataset provides the proportion of enterprises completely owned by the military, indicating economic entities per 100,000 inhabitants from 1990 to 2020. Specifically, this indicator shows complete ownership by military elites, meaning that the military owns 100\% of an enterprise and has full authority to make their own decisions on using profits. Since the original M3 dataset consists of multiple variables, I remove all unnecessary columns, while keeping three key variables: country, year, and the proportion of enterprises owned by the military or military economic ownership (mil\_eco\_own\_std). 
+
+The dependent variable is economic performance of autocracies. To obtain direct measures of economic performance, I use World Bank data on two proxies, including investment and productivity. I selected the World Bank dataset because this provides a far-reaching measurement covering various emerging markets and developing economies that capture the majority of autocracies globally. I use primary completion rate as an indicator of governmental investment in education since it shows whether government funding successfully keeps girls in school until they complete the final grade of primary education, regardless of age. Higher completion rates indicate that public funds are sufficiently distributed for hiring qualified teachers and supplying learning materials. Girls thus can complete the full cycle of primary education. This indicator reflects the annual percentage change of relevant age groups, covering 1960-2025.
+
+Next, I use total factor productivity as an indicator of productivity that measures the efficiency with which an economy turns its labor and natural resources into outputs. This indicator tells us the causes of the growth that capture the advancements in technology and overall production efficiency. It is particularly important because it can separate the effect of autocracies’ state subsidies from their national innovation capacity, examining whether an authoritarian economy is actually becoming more inventive, skilled, and technologically advanced in terms of intensive growth. 
+
+Moreover, I also include two variables of GDP growth and GDP per capita for the purpose of control later. These two variables are also from the World Bank dataset, covering 1960-2020. 
+
+I first use the V-Dem dataset with the key indicator of regime type (v2x\_regime) to filter out democracies within the military economic ownership dataset. The resulting dataset only contains two types of autocracies, including closed and electoral ones, with the values 0 and 1, respectively. This dataset has 2149 observations, with 107 distinct countries. I then merge five datasets together using common variables of country code and year. Then I check the distribution of five variables, including military economic ownership, primary completion rate, total factor productivity, GDP growth, and GDP per capita. In doing so, I can make a decision whether each needs to be transformed.  
+
+First, as shown by the histogram in figure 1, the distribution of military economic ownership is right-skewed, with a few outliers toward the right tail, indicating that some countries have substantially higher numbers of military economic entities. Additionally, military economic ownership indicates the proportion of military-based economic entities per 100,000 inhabitants, this variable is therefore non-negative measures. Notably, the histogram shows that military economic ownership is highly concentrated around zero, a natural log transformation might not be beneficial to data analysis later because it creates negative infinite values, distorting the estimates within regression models. Therefore, I add one before taking the logarithm that helps prevent observations with zero values from becoming negative infinity. Additionally, this study aims to examine whether military ownership influences economic performance, indicating an issue of timing that military based-enterprises may take time to affect the broader economy. Therefore, I lag military economic ownership by one year, measuring the ownership in year t-1, to examine its association with primary completion rate and total factor productivity in year t. In summary, for military economic ownership, I perform both log and lag transformations. The distribution of one-year lagged of military economic ownership is shown in figure 2. 
+
+Next, the distribution of primary completion rate is moderately left-skewed but not severe. Therefore, I do not use log transformation (figure 3).
+
+Third, total factor productivity is normally distributed, and hence I do not use log transformation for this variable (figure 4). 
+
+Fourth, the distribution of GDP growth is fairly symmetrical, thus I do not use log transformation (figure 5). 
+
+Lastly, the distribution of GDP Per Capita is heavily right-skewed (figure 6). Additionally, due to the cross-national dataset, it is essential to control the initial level of development of each country in terms of wealth and basic technological capacity in the previous period (t-1) which may have an effect on the current year’s total productivity (t), minimizing the risk of reverse cause and effect. Moreover, the inclusion of country-and-year fixed effects later will not absorb GDP Per Capita since each country grows at a unique pace every year, subtracting the country average and the global year average through country-and-year fixed effects creates a leftover gap of each country’s unique growth trajectory. Thus, the lagged GDP Per Capita variable captures this leftover trajectory. In summary, for GDP Per Capita, I perform both lag and log transformations. After being transformed, the distribution of GDP Per Capita is relatively  normally distributed, despite a bit longer right-tail (figure 7).
+
+I then construct a full summary statistics for all variables (table 1). The one-year lagged log of military economic ownership has a mean of 0.03, and a median of 0. Primary completion rate has a mean of 73.1, and a median of 83.15. Total factor productivity has a mean of 0.13, and a median of 0.52. One-year lagged GDP growth has a mean of 4.05, and a median of 4.50. The one-year lagged log of GDP Per Capita has a mean of 7.27, and a median of 7.06. 
+\input{summary_statistics}
+
+I continued to check for missingness in the data. I found that the primary completion rate has the most missing data, followed by total factor productivity. However, the OLS estimation can deal with missing data. Moreover, my sample size is only 2149, it is crucial to retain as much of the data as possible. Therefore, I do not exclude observations, avoiding the loss of statistical power later. 
+
+There are four confounding variables that I plan to include in my model, including GDP growth, GDP Per Capita, country, and year. First, primary completion rate measures the share of students completing the final grade of primary school, which is the cumulative results of enrollment and budget years earlier. Therefore, I control economic growth at time t-1, which has an influence on both autocracies’ ability to invest in primary education at time t. 
+
+Second, I control for GDP Per Capita at time t-1 which has an impact on total productivity at time t, as I explained above. Third, I control the country since countries have different background traits, such as geography, colonial history, and institutional quality that have varied impacts on the quality of autocratic economies. The inclusion of country fixed effects in the model removes time-invariant confounders. Last, I control the year because that helps capture global shocks and temporal trends that affect all countries simultaneously. Adding both country and year fixed effects enables the regression model to make within-country comparisons over time, rather than cross-country ones, providing a credible estimate of how changes in the military’s institutional capacity affects the regime’s economic performance. 
+
+\section{Empirical Strategy}
+To test my null hypothesis, I used regression analyses. First, I tested H0 using multiple models, including both bivariate and multivariate ones, examining the effect of military economic ownership on two different indicators of the dependent variable, including primary completion rate and total factor productivity, respectively. The testing of two distinct indicators of economic performance in autocracies serve three key purposes: (1) helps me confirm whether empirical results hold across different ways of measuring the same outcome of economic performance, or whether they depend on a specific metric. This serves as a part of robustness check that will be also examined then; (2) due to the multi-dimensional nature of economic performance in terms of construct, the examination of multiple indicators uncovers different facets of the outcome; (3) each measure may have its own noise, combining two indicators can lower the risk of measurement error that distort conclusions. 
+
+I used Ordinary Least Squares (OLS) as my estimation method. 
+
+The following equation is the baseline model. 
+\begin{equation}
+\text{Primary Completion Rate}_{it} = \alpha + \beta_1 \log(1+\text{Military Economic Ownership}_{i, t-1}) + \varepsilon_{it}
+\label{eq:ols1}
+\end{equation}
+
+Regarding the dependent variable of primary completion rate, I perform six models. 
+
+In the first model, my independent variable is the one-year lagged log of military economic ownership, the dependent variable is primary completion rate.
+
+In the second model, my independent variable is still the one-year lagged log of military economic ownership, the dependent variable is primary completion rate, and one-year lagged GDP growth as a control. 
+
+In the third model, my independent variable is the one-year lagged log of military economic ownership, the dependent variable is primary completion rate, one-year lagged GDP growth as a control, and country-and-year fixed effects.
+
+In the fourth model, my independent variable is the two-year lagged log of military economic ownership, the dependent variable is the primary completion rate, two-year lagged GDP growth as a control, and country-and-year fixed effects.
+
+In the fifth model, my independent variable is the three-year lagged log of military economic ownership, the dependent variable is the primary completion rate, three-year lagged GDP growth as a control, and country-and-year fixed effects.
+
+In the sixth model, my independent variable is the four-year lagged log of military economic ownership, the dependent variable is the primary completion rate, four-year lagged GDP growth as a control, and country-and-year fixed effects.
+
+Regarding the dependent variable of total factor productivity, I perform two models. 
+
+In the first model, my independent variable is the one-year lagged log of military economic ownership, the dependent variable is total factor productivity, and one-year lagged log of GDP per capita and one-year lagged GDP growth as two controls.  
+
+In the second model, my independent variable is the two-year lagged log of military economic ownership, the dependent variable is total factor productivity, two year-lagged log of GDP per capita and two year-lagged GDP growth as two controls, and country-and-year fixed effects.  
+
+\section{Results}
+Table~\ref{tab:1} compares a baseline model with others examining the associations between longer lags of military economic ownership and primary completion rate, controlling GDP growth, and country-and-year fixed effects. 
+\begin{table}[!htbp]
+\centering
+\caption{The Effects of Military Economic Ownership on Primary Completion Rate}
+\label{tab:1}
+\resizebox{\textwidth}{!}{%
+\input{regression_table_m16.tex}
+}
+\end{table}
+
+First, as shown by the table, the first model illustrates bivariate regression results. Model 1 suggests that there is a positive relationship between the one-year lagged log of military economic ownership and primary completion rate. I exponentiate the coefficient to obtain the corresponding percentage point change. A one-unit change in the one-year lagged log of military economic ownership is associated with a 31.61 percentage point increase in primary completion rate. The relationship is statistically significant at the 0.001 level, rejecting H0. However, I have not concluded H1 yet. The regression coefficient is positive, and possibly contains the effect of a confounding variable of economic growth as I explained above. The residual plot in figure 8 shows unequal variance, many observations center around fitted values of 70-80 with a wide range of residuals from -70 to 50, suggesting potential heteroskedasticity and influential observations.
+
+Second, the second model shows multivariate regression results after controlling for one-year lagged GDP growth. Model 2 also suggests that there is a positive relationship between the one-year lagged log of  military economic ownership and primary completion rate, while controlling for one-year lagged GDP growth. A one-unit change in the one-year lagged log of military economic ownership is associated with a 32.54 percentage point increase in primary completion rate, while controlling for lagged GDP growth. The relationship is statistically significant at the 0.001 level. Yet, the regression coefficient is positive, not supporting H1. The residual plot also shows unequal variance,  suggesting potential heteroskedasticity (figure 9).
+
+Third, the third model shows multivariate regression results including country-and-year fixed effects. Intriguingly, model 3 suggests that there is a negative relationship between the one-year lagged log of military economic ownership and primary completion rate, after controlling one-year lagged GDP growth, with fixed effects of country and year. A one-unit change in the one-year lagged log of military economic ownership is associated with a 44.43 percentage point decrease in primary completion rate, while controlling for one-year lagged GDP growth. The relationship is very statistically significant at the 0.001 level, rejecting H0, and supporting H1 that a higher level of the military’s institutional capacity in carrying out their military-based enterprises is associated with the authoritarian regime’s weaker economic performance. A one-unit change in one-year lagged GDP growth is associated with a 0.17 percentage point increase in primary completion rate, while controlling for one-year lagged log of military economic ownership. The effect of lagged GDP growth is also statistically significant at the 0.01 level. 
+
+This is not only a very strong, but also robust model, after including fixed effects of country and year, explaining 88.18\% of variation in primary completion rate (Adjusted R-squared = 0.8818). I create a prediction plot for model 3 (figure 10). The prediction plot shows a strongly negative relationship between military economic ownership and predicted primary completion rate. As the military ownership is zero, the predicted value of primary completion rate is about 44\%. As  the military ownership reaches 0.46, the predicted value of primary completion rate is approximately 16\%. The observations concentrate mostly between 0 and 0.21, and some others at 0.45. Only a few observations are between 0.22 and 0.36. In addition, the residual plot for model 3 seems better than the two previous plots, showing that most of the observation centers above and below the red line (figure 11). This is a good sign because it does not appear to over-predict or under-predict across the range of fitted values. However, the Cook’s Distance plot (figure 12) shows that there are many influential observations affecting residual variance, such as Guinea-Bissau (2000, 2010), Turkey (2016), Cambodia (1997, 1998), Syria (2013, 2020), China (2006), and so on. 
+
+
+I then perform a test for country-cluster standard errors, finding that the estimated coefficient for one-year lagged log of military economic ownership remains negative (-64), and statistically significant at the 0.001 level, even after accounting for country-cluster standard errors (table 3). The standard errors increase from 12.28 to 18.30, however, the number of observations and adjusted R-squared remain unchanged. These results indicate that the negative association between military economic ownership and primary completion rate is highly robust to the inclusion of country-clustered standard errors, strongly supporting H1.
+
+\begin{table}[!htbp]
+\centering
+\caption{Country-clustered SEs}
+\label{tab:country_cluster}
+\resizebox{\textwidth}{!}{%
+\input{country_cluster_se.tex}
+}
+\end{table}
+
+I suspect that the significant result might be affected by those influential observations. Next, I perform a sensitivity test by comparing the regression coefficient after removing influential observations. Very interestingly, the comparison table shows that the relationship between one-year lagged log of military economic ownership and primary completion rate remains very statistically significant at the 0.001 level, even after removing influential country-year observations (p-value = 0.0004), with a clustered standard error of 18.16 which is a bit smaller than that of the original model (18.30) (table 4). Alternatively, the standard error decreases minimally. In addition, after removing influential observations, the coefficient of lagged military economic ownership remains nearly unchanged at -64, illustrating a consistency of these estimates. The sensitivity test offers an important result: the magnitude, direction, and statistical significance of these estimates are remarkably stable. In other words, the negative association between military economic ownership and primary completion rate is not driven by influential observations. This empirical result serves as a confirmation that the removal of any observation is not necessary. 
+
+\input{influential_observations.tex}
+
+Next, I perform an outlier check using 1.5 IQR. Due to a large number of upper-bound outliers, I decide to plot the most 50 extreme country-year observations (figure 13). The figure shows that upper-bound outliers dominate the entire plot, whereas there are no lower-bound ones, suggesting that extreme values lie at the upper end of the distribution of military economic ownership. While most observations stay close to zero, the outliers are concentrated on a small number of countries, such as Cuba, Vietnam, and Nicaragua, which repeatedly appear across multiple years, implying a persistent tendency of high military economic ownership, relative to other countries in the same years. Combined residual and outlier plots, the large number of extreme observations are likely to skew the distribution of military economic ownership. However, the robustness of the model is at a high level. Moreover, it is quite aligned with the fact that a small number of autocracies allow a certain degree of institutional power among military elites in running their own business in exchange for regime loyalty. Thus, I do not think it is necessary to drop very extreme outliers. 
+
+Fourth, I continue to examine the length of the effect of military economic ownership by lagging it by 2, 3, and 4 years, respectively, while still controlling for GDP growth, which is lagged by 2, 3, and 4 years, respectively. 
+
+Model 4 suggests that there is a negative relationship between the two-year lagged log of military economic ownership and primary completion rate, after controlling two-year lagged GDP growth, with fixed effects of country and year. A one-unit change in the two-year lagged log of military economic ownership is associated with a 43.42 percentage point decrease in primary completion rate, while controlling for two-year lagged GDP growth and fixed effects of country and year. The relationship is very statistically significant at the 0.001 level. Additionally, a one-unit change in two-year lagged GDP growth is associated with a 0.10 percentage point increase in primary completion rate, while controlling for the two-year lagged log of military economic ownership and fixed effects of country and year. The effect of lagged GDP growth is not statistically significant. This model explains 87.83\% of variation in primary completion rate. Compared to the model 3 above, lagging military economic ownership by 2 years modestly reduces the estimated coefficients from 44.43 to 43.42 percentage points, and adjusted R-squared from 0.8818 to 0.8783. The residual plot appears quite similar to the first one as lagging military economic ownership by one year (figure 14).
+
+Next, model 5 suggests that there is a negative relationship between the three-year lagged log of military economic ownership and primary completion rate, after controlling three-year lagged GDP growth, with fixed effects of country and year. A one-unit change in the three-year lagged log of military economic ownership is associated with a 31.11 percentage point decrease in primary completion rate, while controlling for three-year lagged log of GDP growth and fixed effects of country and year. The relationship is very statistically significant at the 0.001 level. Additionally, a one-unit change in three-year lagged GDP growth is associated with a 0.20 percentage point increase in primary completion rate, while controlling for the three-year lagged log of military economic ownership and fixed effects of country and year. The effect of three-year lagged GDP growth is also very statistically significant at the 0.001 level. This is a very strong model, explaining 87.71\% of variation in primary completion rate. The residual plot (figure 15) appears quite similar to the second one as lagging military economic ownership by two years. Compared to two models above, lagging military economic ownership by 3 years substantially reduces the estimated coefficients, respectively from 44.43 to 44.43, and to 31.11 percentage points, and adjusted R-squared from 0.8818 to 0.8783, and to 0.8771. These results imply that the effect of military economic ownership on primary completion rate begins to weaken at the three-year lag.
+
+
+Model 6 suggests that there is a negative relationship between the four-year lagged log of military economic ownership and primary completion rate, after controlling four-year lagged GDP growth, with fixed effects of country and year. A one-unit change in the four-year lagged log of military economic ownership is associated with a 21.92 percentage point decrease in primary completion rate, while controlling for four-year lagged GDP growth and fixed effects of country and year. The relationship is surprisingly still statistically significant at the 0.05 level. Additionally, a one-unit change in four-year lagged GDP growth is associated with a 0.19 percentage point increase in primary completion rate, while controlling for the four-year lagged log of military economic ownership and fixed effects of country and year. This relationship is still statistically significant at the 0.01 level. This model explains 87.65\% of variation in primary completion rate (adjusted R-squared = 0.8765). Compared to model 5, the residual plot (figure 16) shows narrower variance among observations. Lower observations tend to move toward zero. 
+
+\input{lag_results.tex}
+
+As shown by the comparison table of four lagged models (table 5, which is a smaller version of table 1), p-values increase from 0 to 0.01, standard errors generally increase, too, as military economic ownership is lagged by 1 to 4 years. These results imply that the effect of military economic ownership on primary completion rate remains statistically significant at the four-year lag. The coefficients remain stable, but begin to noticeably weaken in the third year at -44.88, and continue to fade in the fourth year at -31.62. These results suggest that the negative relationship persists over time. As shown by the coefficient plot (figure 17), as military economic ownership is lagged by 1, 2, 3, and 4 years, respectively, while controlling for lagged GDP growth and country-and-year fixed effects, the coefficients remain negative. The 95\% confidence intervals lie completely under zero, indicating a statistically significant negative relationship between military economic ownership and primary completion rate. 
+
+As a robustness check, I then also create a 95\% confidence interval plot for all lagged models, using country-clustered standard errors (figure 18). Comparing two confidence plots, after accounting for country-level clustering, the evidence of a negative relationship is strongest as military economic ownership is lagged by 1 and 2 years, while controlling for lagged GDP growth and country-and-year fixed effects. The coefficients at Lags 3 and 4 are not statistically distinguishable from zero. In summary, the negative relationship following the inclusion of GDP growth and fixed effects remains statistically significant, even after accounting for country-clustered standard errors, but the evidence does not persist at the three-and-four lags. In short, the effect of military economic ownership on primary completion rate is strongest during the first two years, after controlling for GDP growth and fixed effects. 
+
+I continue to run regression models with the dependence variable of total factor productivity. Model 1 suggests that there is a negative relationship between the one-year lagged log of military economic ownership and total factor productivity, while controlling for the one-year lagged log of GDP per capita and one-year lagged GDP growth (table 6). The relationship is not statistically significant, and this fails to reject H0. A one-unit change in the one-year lagged log of GDP Per Capita is associated with a 0.004 percentage point decrease in total factor productivity, controlling for the one-year lagged log of military economic ownership and one-year lagged GDP growth. The effect of one-year lagged log of GDP Per Capita at the 0.01 level. Additionally, a one-unit change in one-year lagged GDP growth is associated with a 0.1 percentage point increase in total factor productivity, controlling for the one-year lagged log of military economic ownership and the one-year lagged log of GDP per capita. The effect of one-year lagged GDP growth is statistically significant at the 0.01 level. The residual plot shows that most observations center around the red line, however, there are many outliers making variance wider toward both ends (figure 19).   
+
+\begin{table}[!htbp]
+\centering
+\caption{The Effects of Military Economic Ownership on Total Factor Productivity}
+\label{tab:primary_completion}
+\resizebox{\textwidth}{!}{%
+\input{regression_table_m713.tex}
+}
+\end{table}
+
+Model 2 suggests that there is a negative relationship between the two-year lagged log of military economic ownership and total factor productivity, after controlling two-year lagged log of GDP per capita, two-year lagged GDP growth, and country-and-year fixed effects (table 6). The effect of  the two-year lagged log of military economic ownership on total factor productivity is not statistically significant. This fails to reject H0. Instead, the effect of the two-year lagged log of GDP per capita is statistically significant at the 0.001 level. A one-unit change in the two-year lagged log of GDP per capita is associated with a 0.02 percentage point decrease in total factor productivity, while controlling for the two-year lagged log of military economic ownership, two-year lagged GDP growth, and country-and-year fixed effects. The residual plot shows that observations spread along the red line, more concentrating on the zero value, despite having some outliers at the lower range (figure 20). 
+
+As a robustness check, I then also create a 95\% confidence interval plot for all lagged models, using country-clustered standard errors (figure 26). Comparing two confidence plots, I find that within country-clustered standard errors, the negative relationship between military economic ownership and total factor productivity is statistically significant at lag 4, which is not statistically significant in the standard OLS estimate. The negative estimates at lag 5 and lag 6 remain statistically significant. In conclusion, the empirical results for model 11 (5 year-lag), and model 12 (6 year-lag) remain robust after accounting for country-clustered standard errors. 
+
+\section{Discussion and Conclusion}
+	
+The empirical results show that there is a strong negative relationship between military economic ownership and primary completion rate. The relationship is not only statistically significant during the first two years, but also robust to country-clustered standard errors. The effect of this relationship then begins to weaken over time. In addition, there is a negative association between  military economic ownership and total factor productivity. But the effect is not statistically significant, possibly suggesting the inclusion of additional control variables. 
+
+The empirical results show that the increase in the military's private enterprises leads to the decrease in the economic performance of autocracies, especially their capacity to invest in primary public education. 
+
+
+
+\pagebreak
+
+\section*{Appendix}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth]{military_enterprise_distribution.pdf}
+\caption{Distribution of Military Economic Ownership}
+\label{fig1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth]{lag_log_military_economic_ownership.pdf}
+\caption{Distribution of Lagged Military Economic Ownership at t-1}
+\label{fig2}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth]{primary_completion_rate.pdf}
+\caption{Distribution of Primary Completion Rate}
+\label{fig3}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth]{total_factor_productivity.pdf}
+\caption{Distribution of Primary Completion Rate}
+\label{fig4}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth]{gdp_growth.pdf}
+\caption{Distribution of GDP growth}
+\label{fig5}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth]{gdp_pc.pdf}
+\caption{Distribution of GDP Per Capita}
+\label{fig6}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth]{lag_gdp_pc.pdf}
+\caption{Distribution of 1-Year Lagged and Logged GDP Per Capita at t-1}
+\label{fig7}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth]{residual_plot_m1.pdf}
+\caption{Residual Plot for Model 1}
+\label{fig8}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth]{residual_plot_m2.pdf}
+\caption{Residual Plot for Model 2}
+\label{fig9}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth]{prediction_plot_m3.pdf}
+\caption{Prediction Plot for Model 3}
+\label{fig10}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth]{residual_plot_m3.pdf}
+\caption{Residual Plot for Model 3}
+\label{fig11}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth]{cook_plot_m3.pdf}
+\caption{Cook's Distance Plot for Influential Observations in Model 3}
+\label{fig12}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth]{outlier_plot_m16.pdf}
+\caption{Extreme Outliers in Military Economic Ownership (1990-2018)}
+\label{fig13}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth]{residual_plot_m4.pdf}
+\caption{Residual Plot for Model 4}
+\label{fig14}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth]{residual_plot_m5.pdf}
+\caption{Residual Plot for Model 5}
+\label{fig15}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth]{residual_plot_m6.pdf}
+\caption{Residual Plot for Model 6}
+\label{fig16}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth]{ci_plot_m16.pdf}
+\caption{OLS Estimates with 95\% Confidence Intervals}
+\label{fig17}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth]{country_se_model16.pdf}
+\caption{Country-Clustered Estimates with 95\% Confidence Interval}
+\label{fig18}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth]{residual_plot_m7.pdf}
+\caption{Residual Plot for Model 1}
+\label{fig19}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth]{residual_plot_m8.pdf}
+\caption{Residual Plot for Model 2}
+\label{fig20}
+\end{figure}
+
+\clearpage
+
+
+\bibliographystyle{apalike}
+% Edit references.bib to add sources for your own project.
+\bibliography{references}
+\appendix
+\section{Additional Analyses}
+Place robustness tables and supplementary figures here.
+\end{document}
